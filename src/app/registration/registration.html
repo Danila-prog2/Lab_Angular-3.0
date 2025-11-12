@@ -1,0 +1,90 @@
+<div class="cyberpunk-bg relative flex items-center justify-center min-h-screen overflow-hidden">
+
+
+  <!-- Контейнер формы -->
+  <div class="registration-card relative z-20 w-full max-w-md p-8 rounded-2xl animate-fade-in">
+    <!-- Заголовок -->
+    <div class="text-center mb-8">
+      <h2 class="form-title text-4xl font-bold mb-2 glitch-text" data-text="РЕГИСТРАЦИЯ">РЕГИСТРАЦИЯ</h2>
+      <div class="flex justify-center space-x-1">
+        <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+        <div class="w-2 h-2 bg-pink-400 rounded-full animate-pulse delay-75"></div>
+        <div class="w-2 h-2 bg-purple-400 rounded-full animate-pulse delay-150"></div>
+      </div>
+    </div>
+
+    <!-- Форма -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+      <!-- Логин -->
+      <div class="form-input-container">
+        <span class="input-icon">🕴️</span>
+        <input
+          formControlName="nickname"
+          type="text"
+          placeholder=" "
+          class="cyber-input w-full p-4 pl-12"
+        />
+        <label class="floating-label">Логин</label>
+        <!-- Директива *ngIf: отображает сообщение об ошибке только если поле было затронуто и содержит ошибку валидации -->
+        <div *ngIf="f['nickname'].touched && f['nickname'].invalid" class="error-message">
+          Минимум 3 символа
+        </div>
+      </div>
+
+      <!-- Почта -->
+      <div class="form-input-container">
+        <span class="input-icon">✉️</span>
+        <input
+          formControlName="email"
+          type="email"
+          placeholder=" "
+          class="cyber-input w-full p-4 pl-12"
+        />
+        <label class="floating-label">Электронная почта</label>
+        <!-- Директива *ngIf: отображает сообщение об ошибке только если поле email было затронуто и содержит ошибку валидации -->
+        <div *ngIf="f['email'].touched && f['email'].invalid" class="error-message">
+          Введите корректный email
+        </div>
+      </div>
+
+      <!-- Пароль -->
+      <div class="form-input-container">
+        <span class="input-icon">🔒</span>
+        <input
+          formControlName="password"
+          type="password"
+          placeholder=" "
+          class="cyber-input w-full p-4 pl-12"
+        />
+        <label class="floating-label">Пароль</label>
+        <!-- Директива *ngIf: отображает сообщение об ошибке только если поле пароля было затронуто и содержит ошибку валидации -->
+        <div *ngIf="f['password'].touched && f['password'].invalid" class="error-message">
+          Минимум 6 символов
+        </div>
+      </div>
+
+      <!-- Кнопка -->
+      <button type="submit" class="submit-btn" routerLink="/account">
+        <span class="relative z-10">ЗАРЕГИСТРИРОВАТЬСЯ</span>
+      </button>
+    </form>
+
+    <!-- Ссылка на вход -->
+    <div class="text-center mt-8">
+      <p class="text-cyan-400/70 mb-2">Уже есть аккаунт?</p>
+      <button
+        (click)="onLogin()"
+        class="submit-btn"
+      >
+        <span class="relative z-10">ВОЙТИ</span>
+      </button>
+    </div>
+
+    <!-- Украшения -->
+    <div class="absolute -top-2 -left-2 w-4 h-4 border-l-2 border-t-2 border-cyan-400"></div>
+    <div class="absolute -top-2 -right-2 w-4 h-4 border-r-2 border-t-2 border-cyan-400"></div>
+    <div class="absolute -bottom-2 -left-2 w-4 h-4 border-l-2 border-b-2 border-cyan-400"></div>
+    <div class="absolute -bottom-2 -right-2 w-4 h-4 border-r-2 border-b-2 border-cyan-400"></div>
+  </div>
+</div>

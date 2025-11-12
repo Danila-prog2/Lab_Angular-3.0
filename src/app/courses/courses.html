@@ -1,0 +1,31 @@
+<!-- Директива *ngIf: отображает детальную информацию о курсе если курс найден, иначе показывает шаблон courseNotFound -->
+<div class="course-detail" *ngIf="course; else courseNotFound">
+  <div class="course-header">
+    <img [src]="course.image" [alt]="course.title" class="course-image">
+    <div class="course-info">
+      <h1 class="course-title">{{ course.title }}</h1>
+      <p class="course-description">{{ course.description }}</p>
+      <div class="course-price">{{ course.price }}</div>
+    </div>
+  </div>
+
+  <div class="course-content">
+    <h2>Подробное описание</h2>
+    <p class="course-detailed-description">{{ course.detailedDescription }}</p>
+  </div>
+
+  <div class="course-actions">
+    <button class="enroll-btn" (click)="enroll()">Записаться на курс</button>
+    <button class="contact-btn">Связаться с нами</button>
+  </div>
+</div>
+
+<!-- Если курс не найден -->
+<ng-template #courseNotFound>
+  <div class="page-not-found">
+    <img src="assets/404eror.jpg" alt="404" class="not-found-image">
+    <h1>404 - Страница не найдена</h1>
+    <p>Курс с таким ID не существует.</p>
+    <a routerLink="/" class="side-btn">Вернуться на главную</a>
+  </div>
+</ng-template>

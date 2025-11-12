@@ -1,0 +1,26 @@
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  padding: 10px 20px;
+  background: linear-gradient(45deg, #ff6b35, #ff8c42);
+  border: 2px solid #ff6b35;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+}
+
+.back-button:hover {
+  background: linear-gradient(45deg, #ff8c42, #ff6b35);
+  box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+  transform: translateY(-2px);
+}
+
+.back-button:active {
+  background: #e55a2b;
+}

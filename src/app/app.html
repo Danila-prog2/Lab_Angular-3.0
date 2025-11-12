@@ -1,0 +1,8 @@
+<!-- Директива *ngIf: отображает кнопку "Назад" только если метод showBackButton() возвращает true -->
+<button
+  *ngIf="showBackButton()"
+  (click)="goBack()"
+  class="back-button">
+  ← Назад
+</button>
+<router-outlet></router-outlet>

@@ -1,0 +1,29 @@
+<div class="account-wrapper">
+  <header class="account-header">
+    <h1>Мой Аккаунт</h1>
+    <p>Добро пожаловать!</p>
+  </header>
+
+  <main class="account-content">
+    <div class="user-info-card">
+      <h2>Информация о пользователе</h2>
+      <div class="info-section">
+        <label>Nickname:</label>
+        <span class="info-value">{{ userData?.nickname || 'Не указано' }}</span>
+      </div>
+      <div class="info-section">
+        <label>Email:</label>
+        <span class="info-value">{{ userData?.email || 'Не указано' }}</span>
+      </div>
+      <div class="info-section">
+        <label>Дата регистрации:</label>
+        <span class="info-value">{{ registrationDate || 'Неизвестно' }}</span>
+      </div>
+    </div>
+
+    <div class="actions-section">
+      <button (click)="goToCourses()" class="btn-primary">Перейти к курсам</button>
+      <button (click)="goHome()" class="btn-secondary">На главную</button>
+    </div>
+  </main>
+</div>

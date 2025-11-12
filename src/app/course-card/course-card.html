@@ -1,0 +1,17 @@
+<div class="course-card">
+  <div class="course-image-container">
+    <img [src]="image" [alt]="title" class="course-image">
+  </div>
+  <div class="course-content">
+    <h3 class="course-title">{{ title }}</h3>
+    <p class="course-description">{{ description }}</p>
+    <div class="course-details">
+      <div class="course-price">{{ price }}</div>
+      <!-- Контент из родителя будет вставляться сюда -->
+      <ng-content></ng-content>
+    </div>
+    <div class="course-actions">
+      <button class="view-details-btn" [routerLink]="['/courses', courseIndex]">Подробнее</button>
+    </div>
+  </div>
+</div>

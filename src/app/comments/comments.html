@@ -1,0 +1,56 @@
+
+<div class="comments-section">
+  <h2 class="comments-title">Комментарии</h2>
+
+  <!-- Форма добавления комментария -->
+  <div class="comment-form">
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="newCommentAuthor"
+        placeholder="Ваше имя"
+        class="author-input"
+        maxlength="50"
+      />
+    </div>
+    <div class="form-group">
+      <textarea
+        [(ngModel)]="newCommentText"
+        placeholder="Напишите ваш комментарий..."
+        class="comment-textarea"
+        rows="3"
+        maxlength="500"
+      ></textarea>
+    </div>
+    <button
+      (click)="addComment()"
+      class="submit-comment-btn"
+      [disabled]="!newCommentText.trim() || !newCommentAuthor.trim()"
+    >
+      Отправить комментарий
+    </button>
+  </div>
+
+  <!-- Директива *ngIf: отображает список комментариев если массив comments не пустой, иначе показывает шаблон noComments -->
+  <!-- Список комментариев -->
+  <div class="comments-list" *ngIf="comments.length > 0; else noComments">
+    <!-- Директива *ngFor: создает элемент comment-item для каждого комментария из массива comments -->
+    <div
+      class="comment-item"
+      *ngFor="let comment of comments"
+    >
+      <div class="comment-header">
+        <span class="comment-author">{{ comment.author }}</span>
+        <span class="comment-timestamp">{{ formatTimestamp(comment.timestamp) }}</span>
+      </div>
+      <div class="comment-text">{{ comment.text }}</div>
+    </div>
+  </div>
+
+  <!-- Пустое состояние -->
+  <ng-template #noComments>
+    <div class="no-comments">
+      <p>Пока нет комментариев. Будьте первым!</p>
+    </div>
+  </ng-template>
+</div>

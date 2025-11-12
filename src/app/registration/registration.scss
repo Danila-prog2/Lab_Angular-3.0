@@ -1,0 +1,150 @@
+.cyberpunk-bg {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 50%, #ffe082 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.registration-card-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* === Карточка формы === */
+.registration-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* === Поля формы === */
+.form-input-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 1.2rem;
+  z-index: 1;
+}
+
+.cyber-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.cyber-input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.floating-label {
+  position: absolute;
+  left: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  font-size: 0.9rem;
+  background: #f8f9fa;
+  padding: 0 0.3rem;
+  z-index: 1;
+}
+
+.cyber-input:focus ~ .floating-label,
+.cyber-input:not(:placeholder-shown) ~ .floating-label {
+  top: -0.5rem;
+  left: 2rem;
+  font-size: 0.75rem;
+  color: #007bff;
+}
+
+.cyber-input:focus ~ .input-icon {
+  color: #007bff;
+}
+
+/* === Кнопка === */
+.submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #007bff;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #0056b3;
+}
+
+.submit-btn:active {
+  background: #004085;
+}
+
+/* === Заголовок === */
+.glitch-text {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+
+
+/* === Адаптив === */
+@media (max-width: 768px) {
+  .registration-card {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .glitch-text {
+    font-size: 1.5rem;
+  }
+}
+.registration-card * {
+  position: relative;
+  z-index: 11;
+}
+
+.form-input-container {
+  overflow: hidden;
+}
+
+.cyber-input {
+  box-sizing: border-box;
+}
